@@ -153,4 +153,4 @@ uart4            Character Device     1
 uart1            Character Device     2 
 ```
 
-(Missing from the above are the data queues)
+(Missing from the above are the data queues, 10 of them are used by the robot and they seem to be the primary means of communication between the different threads)
