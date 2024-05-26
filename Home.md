@@ -70,7 +70,8 @@ STM32F3SelfTest for self-testing bits
 
 rt-thread is a full OS providing concept of message queues, threads and so on.
 The robot relies on many threads:
-``finsh >list_thread
+```
+finsh >list_thread
                  pri  status      sp     stack size max used left tick  error
 ---------------- ---  ------- ---------- ----------  ------  ---------- ---
 Info               3  suspend 0x00000184 0x00000400    62%   0x00000003 000
