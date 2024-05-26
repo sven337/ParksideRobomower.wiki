@@ -17,4 +17,4 @@
 Why?
    - power may be too low from these devices
    - hooking up a 14.4V battery does not work either
-**   - needs stock battery (20V) but does not require comms, + and - are enough**
+   - **needs stock battery (20V) but does not require comms, + and - are enough**
