@@ -5,7 +5,8 @@ Why?
 
 - What about the ESP32? Compare to PMRDA (big brother) firmware to see how it's hooked up, see if we can add it
 
-- Dump motor control firmware
-- Dump wire firmware
+_- Dump motor control and wire firmware_
+* st-link sees no chip on the corresponding SWD ports...
+
 - Figure out what goes in the EEPROM exactly
 - Run this robot in my garden to check how good it actually is
