@@ -1,5 +1,7 @@
 - When powered through SWD or UART with 3.3V, the MCU will start, but if you press the START key on the LCD, the LCD will power up, display "Welcome", "Input PIN", and then the robot will reset.
 Why?
+   - power may be too low from these devices
+   - hooking up a 14.4V battery does not work either
 
 - Try to re-flash firmware with a proper hack to enable the finsh shell
 
