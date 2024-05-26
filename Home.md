@@ -29,6 +29,8 @@ The rt-thread build on this robot exposes a shell called [Finsh](https://github.
 
 Some firmware hacks make it possible to enable the Finsh shell and dump some info (below).
 
+The RX pin has a pull-up enabled, if you pull it down at startup for > 500ms the robot will enter factory testing mode.
+
 ### Serial-wire debug (SWD)
 
 This is like JTAG, but different. Get yourself a cheap st-link clone. This can be used to dump firmwares.
@@ -47,6 +49,107 @@ st-flash read ram.bin 0x20000000 0x10000
  st-flash read firmware.bin 0x08000000 0x80000
 ```
 
-The other MCUs seem to expose a SWD port also.
+The other MCUs seem to expose a SWD port also, XXX dump them.
+
+Load these files in Ghidra at the right addresses.
+You will need peripheral addresses to, for that you want to use SVD-Loader and the appropriate Gigadevice SVD file. It is incomplete but better than nothing. [CMSIS pack](https://gd32mcu.com/data/documents/pack/GigaDevice.GD32F30x_DFP.2.2.1.pack)
+The .pack is actually a ZIP file, you want "GD32F30x_XD.svd"
+
+### USB
+
+Un-populated connector for a UART-driven CH376 USB module. Used for flashing firmware and for factory testing.
+Probably not useful when you have SWD.
 
 # Firmware architecture
+
+The firmware is based on the following open source components:
+[OS: rt-thread](https://github.com/RT-Thread/rt-thread)
+using the stm32f10x-HAL bsp in rt-thread (although I haven't been able to reproduce a 1:1 build, I came close enough)
+STM32F10x_StdPeriph_Lib_V3.5.0 for peripherals
+STM32F3SelfTest for self-testing bits
+
+rt-thread is a full OS providing concept of message queues, threads and so on.
+The robot relies on many threads:
+``finsh >list_thread
+                 pri  status      sp     stack size max used left tick  error
+---------------- ---  ------- ---------- ----------  ------  ---------- ---
+Info               3  suspend 0x00000184 0x00000400    62%   0x00000003 000
+tshell            20  running 0x000001b8 0x00000800    28%   0x00000005 000
+tidle0            31  ready   0x00000050 0x00000100    43%   0x00000017 000
+app               10  suspend 0x00000064 0x00000400    12%   0x00000005 000
+business           7  suspend 0x00000078 0x00000400    21%   0x00000001 000
+motion             6  suspend 0x00000074 0x00000400    11%   0x00000005 000
+rtc               12  suspend 0x00000074 0x00000400    18%   0x00000003 000
+Updata             5  suspend 0x00000074 0x00000400    20%   0x00000001 000
+MOTOR              2  suspend 0x00000070 0x00000600    07%   0x00000001 000
+Ui                 9  suspend 0x0000008c 0x00000800    16%   0x0000002b 000
+navigation         1  suspend 0x000000c8 0x00000600    21%   0x00000002 000
+SystemStatus       8  suspend 0x00000078 0x00000400    24%   0x00000001 000
+msh >list_sem
+                 v   suspend thread
+---------------- --- --------------
+sem_info         000 1:Info
+sem12            001 0
+sem11            001 0
+sem10            001 0
+sem09            001 0
+sem08            001 0
+sem07            001 0
+sem06            001 0
+sem05            001 0
+sem04            001 0
+sem03            001 0
+sem02            001 0
+sem01            001 0
+sem00            001 0
+shrx             000 0
+heap             001 0
+msh >list_mutex
+                   owner  hold suspend thread
+---------------- -------- ---- --------------
+spi_dev          P       0000 0
+spi_bus_2        P       0000 0
+fslock           P       0000 0
+msh >list_timer
+                  periodic   timeout       flag
+---------------- ---------- ---------- -----------
+Info             0x00000014 0x00095542 activated
+tim09            0x000003e8 0x0009570f activated
+tim03            0x00002710 0x00000000 deactivated
+tim02            0x0000ea60 0x00000000 deactivated
+tim04            0x000007d0 0x00000000 deactivated
+tim01            0x000493e0 0x00000000 deactivated
+tim00            0x000000c8 0x00000000 deactivated
+tshell           0x00000000 0x00000000 deactivated
+tidle0           0x00000000 0x00000000 deactivated
+app              0x0000000a 0x0009555c activated
+business         0x00000014 0x00095566 activated
+motion           0x00000028 0x00095564 activated
+rtc              0x000003e8 0x00095715 activated
+Updata           0x0000000a 0x00095566 activated
+MOTOR            0x00000014 0x00095574 activated
+Ui               0x0000003c 0x00095588 activated
+navigation       0x0000000a 0x0009556a activated
+SystemStatus     0x0000000a 0x00095571 activated
+current tick:0x0009556e
+msh >list_device
+                         type         ref count
+---------------- -------------------- ----------
+spi_flash        Block Device         1       
+spi_dev          SPI Device           0       
+spi_bus_2        SPI Bus              0       
+rtc              RTC                  1       
+mn_lcd           Graphic Device       1       
+key              Miscellaneous Device 1       
+pwm              Miscellaneous Device 1       
+adc              Miscellaneous Device 1       
+wdg              Miscellaneous Device 1       
+pin              Miscellaneous Device 0       
+uart5            Character Device     1       
+uart2            Character Device     1       
+uart3            Character Device     1       
+uart4            Character Device     1       
+uart1            Character Device     2 
+```
+
+(Missing from the above are the data queues)
