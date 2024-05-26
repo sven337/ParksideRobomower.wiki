@@ -42,5 +42,9 @@ black red yellow green blue
 
 Get a cheap st-link clone. Hook it up.
 Then:
+ ```st-flash read ram.bin 0x20000000 0x10000
+ st-flash read firmware.bin 0x08000000 0x80000```
+
+The other MCUs seem to expose a SWD port also.
 
 # Firmware architecture
