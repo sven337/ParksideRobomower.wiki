@@ -9,6 +9,8 @@
 
 - Figure out what goes in the EEPROM exactly
 - Run this robot in my garden to check how good it actually is
+- Hook up CH376 module
+  - what about the support circuitry? Q34 and friends
 
 # Answered 
 - When powered through SWD or UART with 3.3V, the MCU will start, but if you press the START key on the LCD, the LCD will power up, display "Welcome", "Input PIN", and then the robot will reset.
