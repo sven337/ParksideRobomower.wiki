@@ -19,7 +19,7 @@ The message seems to be a uint.
 |   7 | app (app_thread_entry)|
 |   8 |_unused_|
 |   9 | _unused_|
-|   10 | info_thread (info_thread_entry) |
+|   10 | info_thread (info_thread_entry), created by cheat code (KS) only |
 
 # Message IDs
 
