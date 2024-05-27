@@ -3,6 +3,7 @@ There are 10 data queues. Functions message_send and message_receive are what is
 
 The data queue array lives at 0x20006A10 in my build.
 message_send seems to always push 4 bytes. message_receive seems to have a variable receive len (??).
+The callers to message_send pass more than 4 bytes so wtf.
 
 The message seems to be a uint.
 # Data queues
