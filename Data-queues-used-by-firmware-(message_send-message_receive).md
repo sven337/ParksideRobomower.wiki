@@ -11,7 +11,7 @@ The message seems to be a uint.
 |---------------|----------------|
 | 0 | SystemStatus (SystemStatus_thread_entry)
 |   1 | motor (Motor_Task)|
-|   2 | ?|
+|   2 | navigation (navigation_thread_entry)|
 |   3 | ?|
 |   4 | ?|
 |   5 | business (business_thread_entry)|
