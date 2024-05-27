@@ -1,0 +1,18 @@
+The firmware uses rt_data_queues for handling communication between the different threads.
+There are 10 data queues. Functions message_send and message_receive are what is used.
+
+The data queue array lives at 0x20006A10 in my build.
+
+| Data queue ID | Used by thread |
+|---------------|----------------|
+| 0 | SystemStatus (SystemStatus_thread_entry)
+|   1 | motor (Motor_Task)|
+|   2 | ?|
+|   3 | ?|
+|   4 | ?|
+|   5 | business (business_thread_entry)|
+|   6 | UI (ui_thread_entry)|
+|   7 | app (app_thread_entry)|
+|   8 | ?|
+|   9 | ?|
+|   10 | ? |
