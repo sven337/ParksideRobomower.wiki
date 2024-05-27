@@ -17,8 +17,8 @@ The message seems to be a uint.
 |   5 | business (business_thread_entry)|
 |   6 | UI (ui_thread_entry)|
 |   7 | app (app_thread_entry)|
-|   8 | ?|
-|   9 | ?|
+|   8 |_unused_|
+|   9 | _unused_|
 |   10 | ? |
 
 # Message IDs
