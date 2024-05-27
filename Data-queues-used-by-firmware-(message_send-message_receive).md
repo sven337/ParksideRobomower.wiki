@@ -30,3 +30,4 @@ The message seems to be a uint.
 0x108 | 0 ||
 0x306 | 2 ||FUN_080382b0
 0x307 | 2 || FUN_080382b0
+0x904 | 10 || 
