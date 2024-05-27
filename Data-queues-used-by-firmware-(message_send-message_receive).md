@@ -26,3 +26,5 @@ The message seems to be a uint.
 | Message ID | Used on pipe ID | meaning | function |
 |------------| --------------- | --------| -------- |
 | 0x606 | 5 | ?? | 800D9A0 |
+0x113 | 0 || 
+0x108 | 0 ||
