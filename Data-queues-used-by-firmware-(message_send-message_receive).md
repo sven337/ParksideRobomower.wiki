@@ -31,4 +31,5 @@ The message seems to be a uint.
 0x306 | 2 ||FUN_080382b0
 0x307 | 2 || FUN_080382b0
 0x904 | 10 || 
-0x401, 0x402, 0x403, 0x404 | 3 | | 080499A8 |
+0x401, 0x402, 0x404  | 3 | | 080499A8 |
+0x403 | 3 | store rt_tick_get() at 0x200004BC | 080499A8
