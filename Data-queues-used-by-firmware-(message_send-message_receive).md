@@ -12,7 +12,7 @@ The message seems to be a uint.
 | 0 | SystemStatus (SystemStatus_thread_entry)
 |   1 | motor (Motor_Task)|
 |   2 | navigation (navigation_thread_entry)|
-|   3 | ?|
+|   3 | Updata (Updata_thread_entry) |
 |   4 | ?|
 |   5 | business (business_thread_entry)|
 |   6 | UI (ui_thread_entry)|
@@ -31,3 +31,4 @@ The message seems to be a uint.
 0x306 | 2 ||FUN_080382b0
 0x307 | 2 || FUN_080382b0
 0x904 | 10 || 
+0x401, 0x402, 0x403, 0x404 | 3 | | 080499A8 |
