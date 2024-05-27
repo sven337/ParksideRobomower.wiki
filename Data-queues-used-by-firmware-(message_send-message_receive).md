@@ -30,7 +30,7 @@ The message seems to be a uint.
 0x108 | 0 ||
 0x306 | 2 ||FUN_080382b0
 0x307 | 2 || FUN_080382b0
-0x901-0x908 | 10 || FUN_0802fa50|
+0x900-0x908 | 10 || FUN_0802fa50|
 0x401, 0x402, 0x404  | 3 | | 080499A8 |
 0x403 | 3 | store rt_tick_get() at 0x200004BC | 080499A8
 0x500 - 0x507 | 4 | | 08035E94
