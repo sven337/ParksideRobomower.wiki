@@ -2,7 +2,10 @@ The firmware uses rt_data_queues for handling communication between the differen
 There are 10 data queues. Functions message_send and message_receive are what is used.
 
 The data queue array lives at 0x20006A10 in my build.
+message_send seems to always push 4 bytes. message_receive seems to have a variable receive len (??).
 
+The message seems to be a uint.
+# Data queues
 | Data queue ID | Used by thread |
 |---------------|----------------|
 | 0 | SystemStatus (SystemStatus_thread_entry)
@@ -16,3 +19,9 @@ The data queue array lives at 0x20006A10 in my build.
 |   8 | ?|
 |   9 | ?|
 |   10 | ? |
+
+# Message IDs
+
+| Message ID | Used on pipe ID | meaning | function |
+|------------| --------------- | --------| -------- |
+| 0x606 | 5 | ?? | 800D9A0 |
