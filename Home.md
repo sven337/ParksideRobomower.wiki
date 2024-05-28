@@ -20,7 +20,10 @@ There are 3 variants of IMU supported (all talking on the SPI2 bus).
 |WHO_AM_I register address | register value | name | datasheet link |
 |--------------------------|----------------|------|----------------|
 | 0x0F | 0x61 | ASM330LXH | https://hades.mech.northwestern.edu/images/d/df/ASM330LXH.pdf | 
-| 0x75 | 0x12 | ICM-20602 | https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000176-icm-20602-v1.1. pdf |
+| 0x75 | 0x12 | ICM-20602 | https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000176-icm-20602-v1.1.pdf |
+| 0x00 | 0x0F | ??? | ??? | 
+
+My board has the first. 
 
 ##  Communication ports
 
