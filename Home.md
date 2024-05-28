@@ -170,11 +170,13 @@ uart1            Character Device     2
 (Missing from the above are the data queues, 10 of them are used by the robot and they seem to be the primary means of communication between the different threads)
 
 ## UART mapping
-UART1 | debug port
-UART2 | motors 
-UART3 | boundary wire
-UART4 | CH376
-UART5 | ??
+| UART | usage |
+|------|-------|
+|UART1 | debug port
+|UART2 | motors 
+|UART3 | boundary wire
+|UART4 | CH376
+|UART5 | ??
 
 in your terminology we have UART0 = debug port, UART1 = motors (I trust you, have not checked), UART2 = ?, UART3 = boundary wire, UART4 = CH376
 so UART2 has to be the ESP
