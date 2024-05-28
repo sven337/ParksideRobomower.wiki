@@ -27,7 +27,7 @@ The message seems to be a uint.
 |------------| --------------- | --------| -------- |
 | 0x606 | 5 | ?? | 800D9A0 |
 0x113 | 0 || 
-0x108 | 0 ||
+0x108 | 0 |navigation thread IMU init error?||
 0x306 | 2 ||FUN_080382b0
 0x307 | 2 || FUN_080382b0
 0x900-0x908 | 10 || FUN_0802fa50|
