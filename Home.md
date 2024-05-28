@@ -14,6 +14,12 @@ Motherboard contains 5 MCUs. The main MCU is a GD32F303ZET6.
 It is similar, but not equivalent at all, to a STM32F103, in fact a lot of the software is based on the ST Peripheral library.
 [STM32F103 reference manual](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
 
+## IMU
+
+There are 3 variants of IMU supported (all talking on the SPI2 bus).
+|WHO_AM_I register address | register value | name | datasheet link |
+| 0x0F | 0x61 | ASM330LXH | https://hades.mech.northwestern.edu/images/d/df/ASM330LXH.pdf | 
+
 ##  Communication ports
 
 ### UART
