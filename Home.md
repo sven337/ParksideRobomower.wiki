@@ -23,7 +23,10 @@ There are 3 variants of IMU supported (all talking on the SPI2 bus).
 | 0x75 | 0x12 | ICM-20602 | https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000176-icm-20602-v1.1.pdf |
 | 0x00 | 0x0F | ??? | ??? | 
 
-My board has the first. 
+My board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
+
+## Boundary wire sensor ("EM-sensor")
+TBD
 
 ##  Communication ports
 
@@ -165,3 +168,13 @@ uart1            Character Device     2
 ```
 
 (Missing from the above are the data queues, 10 of them are used by the robot and they seem to be the primary means of communication between the different threads)
+
+## UART mapping
+UART1 | debug port
+UART2 | motors 
+UART3 | boundary wire
+UART4 | CH376
+UART5 | ??
+
+in your terminology we have UART0 = debug port, UART1 = motors (I trust you, have not checked), UART2 = ?, UART3 = boundary wire, UART4 = CH376
+so UART2 has to be the ESP
