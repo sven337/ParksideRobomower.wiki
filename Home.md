@@ -25,8 +25,10 @@ There are 3 variants of IMU supported (all talking on the SPI2 bus).
 
 My board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
 
-## Boundary wire sensor ("EM-sensor")
-TBD
+## Auxiliary MCUs
+### Boundary wire sensor ("EM-sensor")
+
+GD32E230K6T6
 
 ##  Communication ports
 
