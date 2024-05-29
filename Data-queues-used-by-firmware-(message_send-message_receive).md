@@ -35,4 +35,4 @@ The message seems to be a uint.
 0x403 | 3 | store rt_tick_get() at 0x200004BC | 080499A8
 0x500 - 0x507 | 4 | | 08035E94
 0x200, 0x202 | 1 | motor command : start or stop? | 08034B2C |
-0x201 | 1 | motor command: set speed | 08034B2C |
+0x201 | 1 | motor command: set speed (-4000...4000) | 08034B2C |
