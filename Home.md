@@ -30,8 +30,26 @@ My (old) board has the first. The exact chip is not this one given some register
 ## Auxiliary MCUs
 ### Boundary wire sensor ("EM-sensor")
 
-GD32E230K6T6
+GD32E230 K6T6
+    Flash: 32 KB (0x08000000–0x08007FFF)
+    RAM: 6 KB (0x20000000–0x200017FF)
 
+```(gdb) dump binary memory boundary_wire_flash.bin 0x08000000 0x08007FFF
+(gdb) dump binary memory boundary_wire_ram.bin 0x20000000 0x200017FF```
+
+
+### Motor control MCUs (3 of them)
+
+GD32E230 C8T6
+
+
+    Flash: 64 KB (0x08000000–0x0800FFFF)
+    RAM: 8 KB (0x20000000–0x20001FFF)
+
+```
+(gdb) dump binary memory motor_control_flash.bin 0x08000000 0x0800FFFF
+(gdb) dump binary memory motor_control_ram.bin 0x20000000 0x20001FFF 
+```
 ##  Communication ports
 
 ### UART
