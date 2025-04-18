@@ -86,6 +86,33 @@ using the stm32f10x-HAL bsp in rt-thread (although I haven't been able to reprod
 STM32F10x_StdPeriph_Lib_V3.5.0 for peripherals
 STM32F3SelfTest for self-testing bits
 
+```
+ *******  Self Test Library Init  *******
+
+ Start-up CPU Test OK
+
+ Start-up FLASH 32-bit CRC OK
+
+ Control Flow Checkpoint 1 OK 
+
+ Clock frequency OK 
+
+ Control Flow Checkpoint 2 OK 
+
+ CSR = 10000003
+Software reset  
+
+ \ | /
+- RT -     Thread Operating System
+ / | \     4.0.0 build Aug 12 2024
+ 2006 - 2018 Copyright by rt-thread team
+mem init, heap begin address 0x2000b150, size 0x20010000
+application_start!
+
+rtc configure success...
+W25Q32BV detection
+```
+
 rt-thread is a full OS providing concept of message queues, threads and so on.
 The robot relies on many threads:
 ```
