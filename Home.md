@@ -4,6 +4,8 @@ Parkside PMRA 20-Li B2, purchased from Lidl for about 230€.
 First impression, this is a nice deal. 
 Disassembly instructions are somewhere on the web, XXX place link here
 
+I bricked that one so I purchased a PAMRS 1000 A1 in 2025 which seems to be the same thing but with a WBR3 Wifi chip in addition.
+
 # Hardware description
 
 ## MCU
@@ -23,7 +25,7 @@ There are 3 variants of IMU supported (all talking on the SPI2 bus).
 | 0x75 | 0x12 | ICM-20602 | https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000176-icm-20602-v1.1.pdf |
 | 0x00 | 0x0F | ??? | ??? | 
 
-My board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
+My (old) board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
 
 ## Auxiliary MCUs
 ### Boundary wire sensor ("EM-sensor")
@@ -50,7 +52,7 @@ The RX pin has a pull-up enabled, if you pull it down at startup for > 500ms the
 ### Serial-wire debug (SWD)
 
 This is like JTAG, but different. Get yourself a cheap st-link clone. This can be used to dump firmwares.
-This is connector "U2" on the board, again populated on the B2 version with a connector-to-connector cable that exposes a JST XH connector.
+This is connector "U2" on the board, again populated on the B2 version with a connector-to-connector cable that exposes a JST XH connector. Not populated on PAMRS.
 
 The pinout is:
 black red yellow green blue
@@ -73,7 +75,7 @@ The .pack is actually a ZIP file, you want "GD32F30x_XD.svd"
 
 ### USB
 
-Un-populated connector for a UART-driven CH376 USB module. Used for flashing firmware and for factory testing.
+Un-populated connector (on PMRA) for a UART-driven CH376 USB module. Used for flashing firmware and for factory testing.
 Probably not useful when you have SWD.
 
 # Firmware architecture
@@ -180,5 +182,4 @@ uart1            Character Device     2
 |UART4 | CH376
 |UART5 | ??
 
-in your terminology we have UART0 = debug port, UART1 = motors (I trust you, have not checked), UART2 = ?, UART3 = boundary wire, UART4 = CH376
-so UART2 has to be the ESP
+
