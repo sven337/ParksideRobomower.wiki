@@ -28,18 +28,11 @@ There are 3 variants of IMU supported (all talking on the SPI2 bus).
 My (old) board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
 
 ## Auxiliary MCUs
-### Boundary wire sensor ("EM-sensor")
-
-GD32E230 K6T6
-
-Flash: 32 KB (0x08000000–0x08007FFF)
-RAM: 6 KB (0x20000000–0x200017FF)
-
+### Boundary wire sensor ("EM-sensor" in the code)
 ```
-(gdb) dump binary memory boundary_wire_flash.bin 0x08000000 0x08007FFF
-(gdb) dump binary memory boundary_wire_ram.bin 0x20000000 0x200017FF
+(gdb) dump binary memory boundary_wire_flash.bin 0x08000000 0x08008000
+(gdb) dump binary memory boundary_wire_ram.bin   0x20000000 0x20001800
 ```
-
 
 ### Motor control MCUs (3 of them)
 
@@ -48,8 +41,8 @@ Flash: 64 KB (0x08000000–0x0800FFFF)
 RAM: 8 KB (0x20000000–0x20001FFF)
 
 ```
-(gdb) dump binary memory motor_control_flash.bin 0x08000000 0x0800FFFF
-(gdb) dump binary memory motor_control_ram.bin 0x20000000 0x20001FFF 
+(gdb) dump binary memory motor_control_flash.bin 0x08000000 0x08010000
+(gdb) dump binary memory motor_control_ram.bin   0x20000000 0x20002000
 ```
 ##  Communication ports
 
@@ -86,7 +79,14 @@ st-flash read ram.bin 0x20000000 0x10000
  st-flash read firmware.bin 0x08000000 0x80000
 ```
 
-The other MCUs seem to expose a SWD port also, but my ST-Link clone won't dump them with st-flash, I had to use Blackmagic debug application (BMDA).
+The other MCUs seem to expose a SWD port also, but my ST-Link clone won't dump them with st-flash, I had to use Blackmagic debug application (BMDA). Need to build from Git.
+
+```
+(gdb) dump binary memory gd32f303zet6_flash.bin 0x08000000 0x08080000
+(gdb) dump binary memory gd32f303zet6_ram.bin   0x20000000 0x20010000
+```
+
+
 
 Load these files in Ghidra at the right addresses.
 You will need peripheral addresses to, for that you want to use SVD-Loader and the appropriate Gigadevice SVD file. It is incomplete but better than nothing. [CMSIS pack](https://gd32mcu.com/data/documents/pack/GigaDevice.GD32F30x_DFP.2.2.1.pack)
