@@ -31,20 +31,21 @@ My (old) board has the first. The exact chip is not this one given some register
 ### Boundary wire sensor ("EM-sensor")
 
 GD32E230 K6T6
-    Flash: 32 KB (0x08000000–0x08007FFF)
-    RAM: 6 KB (0x20000000–0x200017FF)
 
-```(gdb) dump binary memory boundary_wire_flash.bin 0x08000000 0x08007FFF
-(gdb) dump binary memory boundary_wire_ram.bin 0x20000000 0x200017FF```
+Flash: 32 KB (0x08000000–0x08007FFF)
+RAM: 6 KB (0x20000000–0x200017FF)
+
+```
+(gdb) dump binary memory boundary_wire_flash.bin 0x08000000 0x08007FFF
+(gdb) dump binary memory boundary_wire_ram.bin 0x20000000 0x200017FF
+```
 
 
 ### Motor control MCUs (3 of them)
 
 GD32E230 C8T6
-
-
-    Flash: 64 KB (0x08000000–0x0800FFFF)
-    RAM: 8 KB (0x20000000–0x20001FFF)
+Flash: 64 KB (0x08000000–0x0800FFFF)
+RAM: 8 KB (0x20000000–0x20001FFF)
 
 ```
 (gdb) dump binary memory motor_control_flash.bin 0x08000000 0x0800FFFF
@@ -85,7 +86,7 @@ st-flash read ram.bin 0x20000000 0x10000
  st-flash read firmware.bin 0x08000000 0x80000
 ```
 
-The other MCUs seem to expose a SWD port also, XXX dump them.
+The other MCUs seem to expose a SWD port also, but my ST-Link clone won't dump them with st-flash, I had to use Blackmagic debug application (BMDA).
 
 Load these files in Ghidra at the right addresses.
 You will need peripheral addresses to, for that you want to use SVD-Loader and the appropriate Gigadevice SVD file. It is incomplete but better than nothing. [CMSIS pack](https://gd32mcu.com/data/documents/pack/GigaDevice.GD32F30x_DFP.2.2.1.pack)
