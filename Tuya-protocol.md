@@ -40,7 +40,7 @@ The product info command sends a JSON string with:
 ```
 
 ### Property Reporting System
-The device uses a sophisticated property reporting system with various data types:
+The device uses a property reporting system with various data types:
 - `wifi_report_property_int8`: Reports 8-bit integer values
 - `wifi_report_property_int32`: Reports 32-bit integer values
 - `wifi_report_property_enum`: Reports enumeration values
