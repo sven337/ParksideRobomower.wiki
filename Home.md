@@ -29,6 +29,11 @@ My (old and new) board has the first. The exact chip is not this one given some 
 
 ## Auxiliary MCUs
 ### Boundary wire sensor ("EM-sensor" in the code)
+GD32E230 K6T6
+
+Flash: 32 KB (0x08000000–0x08007FFF)
+RAM: 6 KB (0x20000000–0x200017FF)
+
 ```
 (gdb) dump binary memory boundary_wire_flash.bin 0x08000000 0x08008000
 (gdb) dump binary memory boundary_wire_ram.bin   0x20000000 0x20001800
