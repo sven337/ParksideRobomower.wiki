@@ -17,7 +17,7 @@ The message seems to be a uint.
 |   5 | business (business_thread_entry)|
 |   6 | UI (ui_thread_entry)|
 |   7 | app (app_thread_entry)|
-|   8 |_unused_|
+|   8 | ? |
 |   9 | _unused_|
 |   10 | info_thread (info_thread_entry), created by cheat code (KS) only |
 
@@ -38,3 +38,4 @@ The message seems to be a uint.
 0x201 | 1 | motor command: set speed (-4000...4000) (command 2) ||
 0x202 | 1 | motor request status? (command 5)||
 0x203 | 1 | ? ||
+0xa03 | 8 | ? ||
