@@ -37,5 +37,5 @@ The message seems to be a uint.
 0x200 | 1 | motor stop (command 3) ||
 0x201 | 1 | motor command: set speed (-4000...4000) (command 2) ||
 0x202 | 1 | motor request status? (command 5)||
-0x203 | 1 | ? ||
+0x203 | 1 | disable motor control ||
 0xa03 | 8 | ? ||
