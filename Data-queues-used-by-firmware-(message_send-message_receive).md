@@ -34,5 +34,6 @@ The message seems to be a uint.
 0x401, 0x402, 0x404  | 3 | | 080499A8 |
 0x403 | 3 | store rt_tick_get() at 0x200004BC | 080499A8
 0x500 - 0x508 | 4 | | 08035E94 (0x508 specific to new version)
-0x200, 0x202 | 1 | motor command : start or stop? | 08034B2C |
-0x201 | 1 | motor command: set speed (-4000...4000) | 08034B2C |
+0x200 | 1 | motor stop (command 3) ||
+0x201 | 1 | motor command: set speed (-4000...4000) (command 2) ||
+0x202 | 1 | motor request status? (command 5)||
