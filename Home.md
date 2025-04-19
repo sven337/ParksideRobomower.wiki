@@ -25,7 +25,7 @@ There are 3 variants of IMU supported (all talking on the SPI2 bus).
 | 0x75 | 0x12 | ICM-20602 | https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000176-icm-20602-v1.1.pdf |
 | 0x00 | 0x0F | ??? | ??? | 
 
-My (old) board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
+My (old and new) board has the first. The exact chip is not this one given some register that are used by the firmware but aren't in the datasheet. 
 
 ## Auxiliary MCUs
 ### Boundary wire sensor ("EM-sensor" in the code)
