@@ -133,28 +133,51 @@ W25Q32BV detection
 ```
 
 rt-thread is a full OS providing concept of message queues, threads and so on.
+
+## UART shell
+
+rt-thread has a UART shell called finsh, but its finsh_getchar function (0x8031a90) is patched out to ignore everything except for "cheat codes" (KS) (CS) and (JS), which spawn an info thread.
+https://www.rt-thread.io/document/site/programming-manual/finsh/finsh/
+This can be restored to normal functionality with a quick firmware hack :
+```
+Num     Type           Disp Enb Address    What
+7       breakpoint     keep y   0x08031b84 
+	breakpoint already hit 231 times
+        j *0x8031b88
+        c
+```
+
+So that we bypass the overwriting of return value to 0.
+```
+        08031b84 00 20           movs       r0,#0x0
+        08031b86 00 90           str        r0,[sp,#0x0]=>local_8
+        08031b88 9d f8 00 00     ldrb.w     r0,[sp,#0x0]=>local_8
+        08031b8c 08 bd           pop        {r3,pc}
+
+```
+
+
+
 The robot relies on many threads:
 ```
 finsh >list_thread
                  pri  status      sp     stack size max used left tick  error
 ---------------- ---  ------- ---------- ----------  ------  ---------- ---
-Info               3  suspend 0x00000184 0x00000400    62%   0x00000003 000
-tshell            20  running 0x000001b8 0x00000800    28%   0x00000005 000
-tidle0            31  ready   0x00000050 0x00000100    43%   0x00000017 000
-app               10  suspend 0x00000064 0x00000400    12%   0x00000005 000
-business           7  suspend 0x00000078 0x00000400    21%   0x00000001 000
-motion             6  suspend 0x00000074 0x00000400    11%   0x00000005 000
-rtc               12  suspend 0x00000074 0x00000400    18%   0x00000003 000
-Updata             5  suspend 0x00000074 0x00000400    20%   0x00000001 000
-MOTOR              2  suspend 0x00000070 0x00000600    07%   0x00000001 000
-Ui                 9  suspend 0x0000008c 0x00000800    16%   0x0000002b 000
-navigation         1  suspend 0x000000c8 0x00000600    21%   0x00000002 000
-SystemStatus       8  suspend 0x00000078 0x00000400    24%   0x00000001 000
+tshell            20  running 0x0000019c 0x00000800    34%   0x00000002 000
+tidle0            31  ready   0x00000054 0x00000100    45%   0x0000000e 000
+upgrade           11  suspend 0x00000078 0x00000800    13%   0x00000004 000
+app               10  suspend 0x0000007c 0x00000480    27%   0x00000003 000
+business           7  suspend 0x0000007c 0x00000400    21%   0x00000003 000
+motion             6  suspend 0x00000070 0x00000400    14%   0x00000005 000
+rtc               12  suspend 0x00000070 0x00000400    17%   0x00000005 000
+Updata             5  suspend 0x00000070 0x00000400    22%   0x00000005 000
+MOTOR              2  suspend 0x0000008c 0x00000600    10%   0x00000005 000
+Ui                 9  suspend 0x00000088 0x00000800    15%   0x0000000e 000
+navigation         1  suspend 0x000000c8 0x00000600    21%   0x00000004 000
+SystemStatus       8  suspend 0x0000007c 0x00000400    28%   0x00000001 000
 msh >list_sem
                  v   suspend thread
 ---------------- --- --------------
-sem_info         000 1:Info
-sem12            001 0
 sem11            001 0
 sem10            001 0
 sem09            001 0
@@ -178,8 +201,10 @@ fslock           P       0000 0
 msh >list_timer
                   periodic   timeout       flag
 ---------------- ---------- ---------- -----------
-Info             0x00000014 0x00095542 activated
-tim09            0x000003e8 0x0009570f activated
+tim08            0x0001d4c0 0x00000000 deactivated
+tim06            0x000005dc 0x00000000 deactivated
+tim07            0x000000fa 0x00000000 deactivated
+tim09            0x000000c8 0x00712cd0 activated
 tim03            0x00002710 0x00000000 deactivated
 tim02            0x0000ea60 0x00000000 deactivated
 tim04            0x000007d0 0x00000000 deactivated
@@ -187,16 +212,17 @@ tim01            0x000493e0 0x00000000 deactivated
 tim00            0x000000c8 0x00000000 deactivated
 tshell           0x00000000 0x00000000 deactivated
 tidle0           0x00000000 0x00000000 deactivated
-app              0x0000000a 0x0009555c activated
-business         0x00000014 0x00095566 activated
-motion           0x00000028 0x00095564 activated
-rtc              0x000003e8 0x00095715 activated
-Updata           0x0000000a 0x00095566 activated
-MOTOR            0x00000014 0x00095574 activated
-Ui               0x0000003c 0x00095588 activated
-navigation       0x0000000a 0x0009556a activated
-SystemStatus     0x0000000a 0x00095571 activated
-current tick:0x0009556e
+upgrade          0x000003e8 0x00712da4 activated
+app              0x0000000a 0x00712c5a activated
+business         0x00000014 0x00712c59 activated
+motion           0x00000028 0x00712c59 activated
+rtc              0x000003e8 0x00712e72 activated
+Updata           0x0000000a 0x00712c64 activated
+MOTOR            0x0000000a 0x00712c63 activated
+Ui               0x0000003c 0x00712c76 activated
+navigation       0x0000000a 0x00712c6a activated
+SystemStatus     0x0000000a 0x00712c70 activated
+current tick:0x00712c68
 msh >list_device
                          type         ref count
 ---------------- -------------------- ----------
@@ -204,10 +230,10 @@ spi_flash        Block Device         1
 spi_dev          SPI Device           0       
 spi_bus_2        SPI Bus              0       
 rtc              RTC                  1       
-mn_lcd           Graphic Device       1       
 key              Miscellaneous Device 1       
 pwm              Miscellaneous Device 1       
 adc              Miscellaneous Device 1       
+mn_lcd           Graphic Device       1       
 wdg              Miscellaneous Device 1       
 pin              Miscellaneous Device 0       
 uart5            Character Device     1       
@@ -215,6 +241,7 @@ uart2            Character Device     1
 uart3            Character Device     1       
 uart4            Character Device     1       
 uart1            Character Device     2 
+
 ```
 
 (Missing from the above are the data queues, 10 of them are used by the robot and they seem to be the primary means of communication between the different threads)
