@@ -1,10 +1,173 @@
 # Parkside Robomower - Tuya WBR3 WiFi Chip Analysis
 
 LLM-generated notes from my RE. Some is hallucinated, but a lot remains relevant.
+
 ## Overview
 The Parkside Robomower uses a Tuya WBR3 WiFi chip for connectivity. Based on the decompiled code, the device establishes communication through a UART interface to the WiFi module.
 
-## Communication Protocol Analysis
+
+## Tuya Serial Protocol Command Table
+
+Protocol is documented by Tuya.
+
+The following table summarizes the main Tuya serial protocol commands, their command codes, direction, and meaning, based on the official Tuya Serial Communication Protocol documentation 
+https://developer.tuya.com/en/docs/iot/tuya-cloud-universal-serial-port-access-protocol
+
+| Command Code | Direction         | Name/Action                          | Description                                                                                         |
+|--------------|-------------------|--------------------------------------|-----------------------------------------------------------------------------------------------------|
+| 0x00         | Module ↔ MCU      | Heartbeat                            | Keepalive message; module sends every second until response, then every 15s.                        |
+| 0x01         | Module → MCU      | Query Product Info                   | Requests product ID and MCU firmware version.                                                       |
+| 0x01         | MCU → Module      | Product Info Response                | Responds with PID, version, and config info.                                                        |
+| 0x02         | Module → MCU      | Query Working Mode                   | Requests info on network mode indication and reset.                                                 |
+| 0x02         | MCU → Module      | Working Mode Response                | Responds with GPIO config for LED/reset or indicates MCU handles events.                            |
+| 0x03         | Module → MCU      | Report Network Status                | Notifies MCU of Wi-Fi/Bluetooth status (pairing, connected, etc.).                                  |
+| 0x03         | MCU → Module      | Network Status Ack                   | Acknowledges network status report.                                                                 |
+| 0x04         | MCU → Module      | Reset Wi-Fi                          | Requests module to reset and enter pairing mode.                                                    |
+| 0x04         | Module → MCU      | Reset Wi-Fi Ack                      | Acknowledges reset.                                                                                 |
+| 0x05         | MCU → Module      | Reset Wi-Fi + Select Pairing Mode    | Resets and selects pairing mode (EZ/AP).                                                            |
+| 0x05         | Module → MCU      | Reset + Pairing Mode Ack             | Acknowledges reset + pairing mode.                                                                  |
+| 0x06         | Module → MCU      | Send Commands                        | Module sends DP (data point) commands to MCU (e.g., turn on/off, set value).                        |
+| 0x07         | MCU → Module      | Report Status (Async)                | MCU reports DP status changes to module.                                                            |
+| 0x08         | Module → MCU      | Query DP Status                      | Module requests all DP statuses from MCU.                                                           |
+| 0x0A         | Module → MCU      | Start OTA Update                     | Notifies MCU of incoming firmware update and size.                                                  |
+| 0x0A         | MCU → Module      | OTA Update Ack                       | MCU acknowledges and specifies packet size.                                                         |
+| 0x0B         | Module → MCU      | OTA Data Packet                      | Module sends firmware update data.                                                                  |
+| 0x0B         | MCU → Module      | OTA Data Ack                         | MCU acknowledges receipt of OTA data packet.                                                        |
+| 0x0C         | MCU → Module      | Get System Time (GMT)                | MCU requests GMT time from module.                                                                  |
+| 0x0C         | Module → MCU      | System Time Response                 | Module responds with current GMT time.                                                              |
+| 0x1C         | MCU → Module      | Get Local Time                       | MCU requests local time (with timezone/DST).                                                        |
+| 0x1C         | Module → MCU      | Local Time Response                  | Module responds with current local time.                                                            |
+| 0x20         | MCU → Module      | Enable Weather Services              | MCU requests weather data (e.g., temp, pm25).                                                       |
+| 0x20         | Module → MCU      | Weather Service Ack                  | Module acknowledges weather service enable.                                                         |
+| 0x21         | Module → MCU      | Weather Data                         | Module sends weather data to MCU.                                                                   |
+| 0x22         | MCU → Module      | Report Status (Sync)                 | MCU reports DP status and waits for confirmation.                                                   |
+| 0x23         | Module → MCU      | Report Status Result                 | Module responds to sync status report (success/fail).                                               |
+| 0x24         | MCU → Module      | Get Wi-Fi Signal Strength            | MCU requests RSSI from module.                                                                      |
+| 0x24         | Module → MCU      | Wi-Fi Signal Strength Response       | Module responds with RSSI (dBm).                                                                    |
+| 0x25         | MCU → Module      | Disable Heartbeats                   | MCU disables heartbeat messages (for power saving).                                                 |
+| 0x25         | Module → MCU      | Disable Heartbeat Ack                | Module acknowledges disabling heartbeat.                                                            |
+| 0x28         | MCU → Module      | Map Streaming (Robot Vacuum)         | MCU streams map data for robot vacuum.                                                              |
+| 0x2A         | MCU → Module      | Serial Port Pairing                  | MCU sends pairing info (SSID/pass) for local pairing.                                               |
+| 0x2B         | MCU → Module      | Get Network Status                   | MCU requests current network status.                                                                |
+| 0x2B         | Module → MCU      | Network Status Response              | Module responds with current network status.                                                        |
+| 0x2C         | MCU → Module      | Test Wi-Fi Connection                | MCU sends SSID/password to test Wi-Fi connection.                                                   |
+| 0x2C         | Module → MCU      | Wi-Fi Connection Test Result         | Module responds with test result.                                                                   |
+| 0x2D         | MCU → Module      | Get MAC Address                      | MCU requests module MAC address.                                                                    |
+| 0x2D         | Module → MCU      | MAC Address Response                 | Module responds with MAC address.                                                                   |
+| 0x33         | Module ↔ MCU      | RF Functionality                     | RF learning, sending, and reporting (subcommands).                                                  |
+| 0x34         | Module ↔ MCU      | Extended Services                    | Time service, reset status, info queries, map session ID, etc. (subcommands).                       |
+| 0x35         | Module ↔ MCU      | Bluetooth Features                   | Bluetooth test, connection status, remote control, etc. (subcommands).                              |
+| 0x36         | Module ↔ MCU      | Extended DP Service                  | Enable/report/send extended data points (voice modules, etc.).                                      |
+| 0x37         | Module ↔ MCU      | File Transfer Service                | File download/upload, info sync, transfer, execution results (subcommands).                         |
+| 0x60–0x65    | Module ↔ MCU      | Voice Features                       | Voice status, mute, volume, audio test, alarms, media, etc. (subcommands).                          |
+
+**Notes:**
+- "Module ↔ MCU" means the command can be sent in both directions, often with different subcommands or data.
+- Many commands (especially 0x34, 0x35, 0x36, 0x37, 0x65) use subcommands in the data field to specify the exact operation.
+- All frames begin with header `0x55aa`, have a version byte, command byte, 2-byte data length, data, and a checksum.
+
+### **Data Unit Types**
+| Type | Data Type | Length | Description                        |
+|------|-----------|--------|------------------------------------|
+| 0x00 | Raw       | N      | Raw data, passed to cloud          |
+| 0x01 | Boolean   | 1      | 0x00 or 0x01                       |
+| 0x02 | Value     | 4      | Integer, big-endian                |
+| 0x03 | String    | N      | ASCII string                       |
+| 0x04 | Enum      | 1      | Enum value (0–255)                 |
+| 0x05 | Bitmap    | 1/2/4  | Fault bitmap, big-endian           |
+
+## Tuya Serial Protocol Subcommands Table
+
+---
+
+### **Command 0x33: RF Functionality**
+
+| Subcommand | Meaning                                 | Notes/Values                        |
+|------------|-----------------------------------------|-------------------------------------|
+| 0x01       | RF learning control                     | 0x01: enter learning; 0x02: exit    |
+| 0x02       | Send RF data                            | See protocol for structure          |
+| 0x03       | Report RF learning result               | 0x00: fail, 0x01: success           |
+
+---
+
+### **Command 0x34: Extended Services**
+
+| Subcommand | Meaning                                 | Notes/Values                        |
+|------------|-----------------------------------------|-------------------------------------|
+| 0x01       | Enable time service notification        | 0x00: fail, 0x01: success           |
+| 0x02       | Time service notification (send time)   | 7 bytes: time data                  |
+| 0x03       | Proactively request weather data        | No extra data                       |
+| 0x04       | Enable reset status notification        | 0x00: fail, 0x01: success           |
+| 0x05       | Reset status notification               | 0x00: hardware, 0x01: app, 0x02: factory reset |
+| 0x06       | Get map session ID (robot vacuum)       | 0x00: success, 0x01: not enabled, 0x02: fail |
+| 0x07       | Get info about Wi-Fi module             | Data code: 0xff (all), 0x01 (SSID), 0x02 (country), 0x03 (SN), etc. |
+| 0x0B       | Report status (record-type)             | See protocol for details            |
+
+---
+
+### **Command 0x35: Bluetooth Features**
+
+| Subcommand | Meaning                                 | Notes/Values                        |
+|------------|-----------------------------------------|-------------------------------------|
+| 0x01       | Bluetooth functional test               | 0x00: fail, 0x01: success           |
+| 0x04       | Report Bluetooth connection status      | Status: 0x00–0x04 (see protocol)    |
+| 0x05       | Request Bluetooth connection status     | Status: 0x00–0x04                   |
+| 0x06       | Data notification for BLE/Beacon remote | See protocol for structure          |
+
+---
+
+### **Command 0x36: Extended DP Service**
+
+| Subcommand | Meaning                                 | Notes/Values                        |
+|------------|-----------------------------------------|-------------------------------------|
+| 0x01       | Enable extended DP service              | 0x00: fail, 0x01: success           |
+| 0x02       | Send commands of extended DPs           | Data units follow                    |
+
+---
+
+### **Command 0x37: File Transfer Service**
+
+| Subcommand | Meaning                                 | Notes/Values                        |
+|------------|-----------------------------------------|-------------------------------------|
+| 0x01       | File download notification              | 0x01: fixed value                   |
+| 0x02       | File information sync                   | See protocol for structure          |
+| 0x03       | File transfer (download/upload)         | See protocol for structure          |
+| 0x04       | Update file transfer status             | 0x00: success, 0x01: fail           |
+| 0x05       | Execution result                        | 0x00: success, 0x01: progress, 0x02: error |
+| 0x06       | Initiate file upload                    | 0x00: fail, 0x01: success           |
+| 0x07       | File upload                             | See protocol for structure          |
+| 0x08       | File transfer result                    | 0x00: success, 0x01: fail           |
+
+---
+
+### **Command 0x60–0x65: Voice Features**  
+*(VWXR2 voice module, see protocol for full details)*
+
+| Command | Subcommand | Meaning                                 | Notes/Values                        |
+|---------|------------|-----------------------------------------|-------------------------------------|
+| 0x65    | 0x00       | Play/pause, BT play, group control      | JSON payload                        |
+| 0x65    | 0x01       | Status notification                     | JSON payload                        |
+| 0x65    | 0x02       | Wake up module                          | No extra data                       |
+| 0x65    | 0x03       | Turn on/off ASR                         | 0x00: off, 0x01: on                 |
+| 0x65    | 0x04       | ASR processing notification             | JSON payload                        |
+| 0x65    | 0x05       | Query current playing media             | JSON payload                        |
+| 0x65    | 0x06       | Report status to module                 | 0x00: fail, 0x01: success           |
+| 0x65    | 0x07       | Report recording (auto)                 | 0x00: stop, 0x01: start             |
+| 0x65    | 0x08       | Report recording (manual)               | 0x00: stop, 0x01: start             |
+| 0x65    | 0x09       | Turn on/off alarms                      | 0x00: off, 0x01: on                 |
+| 0x65    | 0x0A       | Send alarms                             | See protocol for structure          |
+| 0x65    | 0x0B       | Query alarm list                        | No extra data                       |
+| 0x65    | 0x0C       | Turn on/off local alarms                | 0x00: off, 0x01: on                 |
+| 0x65    | 0x0D       | Manage alarms (JSON)                    | JSON payload                        |
+| 0x65    | 0x0E       | Query number of reminders               | No extra data                       |
+| 0x65    | 0x0F       | Send alarm data (JSON)                  | JSON payload                        |
+
+---
+
+### **Other Notable Subcommands**
+
+- **0x28/0x30** (Map streaming for robot vacuum):  
+  - No explicit subcommands, but data fields include map ID, session, and offsets.
 
 ### Initialization Sequence
 1. The system initializes WiFi buffers with `wifi_init_connection()`, which primarily calls `initialize_wifi_buffers()`
