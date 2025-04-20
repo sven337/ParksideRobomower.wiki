@@ -30,7 +30,8 @@ The message seems to be a uint.
 0x108 | 0 |navigation thread IMU init error?||
 0x306 | 2 ||FUN_080382b0
 0x307 | 2 || FUN_080382b0
-0x900-0x908 | 10 || FUN_0802fa50|
+0x900-0x906, 0x908 | 10 || FUN_0802fa50|
+0x907 | 10 | PIN code correct | validate_pin_and_process|
 0x401, 0x402, 0x404  | 3 | | 080499A8 |
 0x403 | 3 | store rt_tick_get() at 0x200004BC | 080499A8
 0x500 - 0x508 | 4 | | 08035E94 (0x508 specific to new version)
