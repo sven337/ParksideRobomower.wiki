@@ -1,5 +1,7 @@
 # Parkside Robomower - Tuya WBR3 WiFi Chip Analysis
 
+LLM-generated notes from my RE. Some is hallucinated, but a lot remains relevant.
+
 ## Overview
 The Parkside Robomower uses a Tuya WBR3 WiFi chip for connectivity. Based on the decompiled code, the device establishes communication through a UART interface to the WiFi module.
 
