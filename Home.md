@@ -257,7 +257,7 @@ uart1            Character Device     2
 |UART1 | debug port
 |UART2 | motors 
 |UART3 | wifi tuya
-|UART4 | ??
+|UART4 | CH376
 |UART5 | ??
 
 
