@@ -3,8 +3,7 @@
 LLM-generated notes from my RE. Some is hallucinated, but a lot remains relevant.
 
 ## Overview
-The Parkside Robomower uses a Tuya WBR3 WiFi chip for connectivity. Based on the decompiled code, the device establishes communication through a UART interface to the WiFi module.
-
+The Parkside Robomower uses a Tuya WBR3 WiFi chip for connectivity, the MCU communicates with it over the "well known" Tuya serial protocol.
 
 ## Tuya Serial Protocol Command Table
 
@@ -211,22 +210,44 @@ The device uses a sophisticated property reporting system with various data type
 - `wifi_report_property_string`: Reports string values
 - `wifi_report_property_value`: Reports values with adaptive size (8-bit, 16-bit, or 32-bit)
 
-### Device Information Properties
-When sending device information, the following properties are reported:
-- Property 0x06: 16-bit value
-- Property 0x65: Enumeration value
-- Property 0x66: Variable-sized value
-- Property 0x67: Enumeration value
-- Property 0x68: 8-bit integer value
-- Property 0x69: 32-bit integer value
-- Property 0x6A: 32-bit integer value
-- Property 0x6E: String value (70 bytes)
-- Property 0x6F: String value (50 bytes)
-- Property 0x70: String value (90 bytes)
-- Property 0x71: String value (25 bytes)
-- Property 0x74: 8-bit integer value
-- Property 0x76: 8-bit integer value
-- Property 0x8B: String value (2 bytes)
+### Tuya Data Points (dp) IDs used by the mower
+
+This is the list of DPs known by the firmware. The description is filled from external sources such as
+https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may or may not be confirmed.
+| DP ID (Hex) | DP ID (Dec) | Data Type              | Size                  | Description                         | Values/Notes                | Confirmed?                                                                                                                         |
+|-------------|-------------|------------------------|-----------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 0x06        | 6           | VALUE   | 16-bit value          | Unknown                             | Possibly minor sensor or reserved for future use                                                                                                 |
+| 0x65        | 101         | ENUM    | Enumeration value     | Operation Mode                      | 0: Standby, 1: Charging, 2: Mowing, 3: Paused, 4: Error                                                                                       |
+| 0x66        | 102         | BITMAP  | Variable-sized value  | Schedule/Program Bitmap             | Encoded weekly schedule, e.g., "1111110" for Monday–Saturday                                                                               |
+| 0x67        | 103         | ENUM    | Enumeration value     | Error State (MOWER_LEAN)            | 0: No error, 1: Tilted/obstacle detected                                                                                                       |
+| 0x68        | 104         | BOOLEAN | 8-bit integer value   | Cover Open                          | 0: Closed, 1: Open                                                                                                                            |
+| 0x69        | 105         | VALUE   | 32-bit integer value  | Battery Level                       | Percentage, 0–100                                                                                                                             |
+| 0x6A        | 106         | VALUE   | 32-bit integer value  | Work Time                           | Runtime in minutes                                                                                                                            |
+| 0x6B        | 107         | BOOLEAN | 1 byte                | Edge Detection                      | 0: Disabled, 1: Enabled (speculative)                                                                                                                |
+| 0x6C        | 108         | BOOLEAN | 1 byte                | Rain Sensor                         | 0: No rain, 1: Rain detected (speculative)                                                                                                           |
+| 0x6D        | 109         | BOOLEAN | 1 byte                | Docking Status                      | 0: Undocked, 1: Docked (speculative)                                                                                                                 |
+| 0x6E        | 110         | RAW     | String value (70B)    | GPS Coordinates                     | Latitude/longitude, encoded string (speculative)                                                                                                     |
+| 0x6F        | 111         | RAW     | String value (50B)    | Schedule Data                       | Custom schedule format, e.g., start/end times (speculative)                                                                                          |
+| 0x70        | 112         | RAW     | String value (90B)    | Map Data                            | Robot vacuum-style map, hex-encoded (speculative)                                                                                                   |
+| 0x71        | 113         | RAW     | String value (25B)    | Error Log                           | Encoded fault history (speculative)                                                                                                                  |
+| 0x72        | 114         | BOOLEAN | 1 byte                | Auto Mode                           | 0: Manual, 1: Automatic                                                                                                                       |
+| 0x73        | 115         | ENUM    | 1 byte                | Zone Selection                      | 0: Zone 1, 1: Zone 2, etc. (speculative)                                                                                                             |
+| 0x74        | 116         | BOOLEAN | 8-bit integer value   | Child Lock                          | 0: Disabled, 1: Enabled (speculative)                                                                                                                |
+| 0x75        | 117         | BOOLEAN | 1 byte                | OTA Update Flag                     | 0: Idle, 1: Update pending (speculative)                                                                                                             |
+| 0x76        | 118         | BOOLEAN | 8-bit integer value   | Boundary Wire Signal                | 0: No signal, 1: Signal detected (speculative)                                                                                                       |
+| 0x79        | 121         | VALUE   | 32-bit value          | Cutting Height                      | Height in mm, e.g., 30 = 30mm (speculative)                                                                                                          |
+| 0x7A        | 122         | VALUE   | 32-bit value          | Motor Current                       | mA value, e.g., 500 = 500mA (speculative)                                                                                                            |
+| 0x7B        | 123         | VALUE   | 32-bit value          | Voltage                             | Battery voltage, e.g., 2400 = 24.0V (speculative)                                                                                                    |
+| 0x7C        | 124         | ENUM    | 1 byte                | Mowing Pattern                      | 0: Spiral, 1: Random, 2: Grid (speculative)                                                                                                          |
+| 0x7D        | 125         | ENUM    | 1 byte                | Blade Status                        | 0: OK, 1: Worn, 2: Broken (speculative)                                                                                                              |
+| 0x7E        | 126         | ENUM    | 1 byte                | Rain Delay                          | 0: Off, 1: 1h, 2: 2h, ..., 24: 24h (speculative)                                                                                                     |
+| 0x83        | 131         | BITMAP  | Variable              | Fault Bitmap                        | Bitmask for errors, e.g., 0x01: Motor fault (speculative)                                                                                            |
+| 0x86        | 134         | STRING  | Variable              | Wi-Fi SSID                          | Connected network name (speculative)                                                                                                                 |
+| 0x87        | 135         | STRING  | Variable              | Wi-Fi Password                      | Network password (rarely exposed, speculative)                                                                                                       |
+| 0x88        | 136         | STRING  | Variable              | Device Name                         | Custom name set in app (speculative)                                                                                                                 |
+| 0x8B        | 139         | RAW     | String value (2B)     | Button Press                        | 0x0001: Start, 0x0002: Stop (speculative)                                                                                                            |
+| 0x8C        | 140         | RAW     | Variable              | Diagnostic Data                     | Manufacturer-specific debug info (speculative)                                                                                                       |
+| 0x8D        | 141         | RAW     | Variable              | Reserved                            | Unused or custom feature (speculative)                                                                                                               |
 
 ### Packet Processing
 1. Data is received byte-by-byte via UART and stored in a buffer
