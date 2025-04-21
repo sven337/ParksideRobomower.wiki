@@ -182,16 +182,6 @@ https://developer.tuya.com/en/docs/iot/tuya-cloud-universal-serial-port-access-p
   - Payload data (if any)
   - Checksum byte (calculated by summing all previous bytes)
 
-### Command Types Identified
-- Command 0x00, version 3: Status query response
-- Command 0x01, version 3: Product information (sends JSON with product ID and version)
-- Command 0x02, version 3: Heartbeat message
-- Command 0x03, version 3: Used after receiving certain responses (possibly acknowledgment)
-- Command 0x07, version 3: Report device properties (with various data types)
-- Command 0x0B, version 3: Used in data transfer acknowledgment
-- Command 0x0E, version 3: Connect to WiFi network (used in test mode)
-- Command 0x34, version 3: Weather data request
-
 ### Product Information Format
 The product info command sends a JSON string with:
 ```json
@@ -203,19 +193,19 @@ The product info command sends a JSON string with:
 ```
 
 ### Property Reporting System
-The device uses a sophisticated property reporting system with various data types:
 - `wifi_report_property_int8`: Reports 8-bit integer values (type=1, length=1)
 - `wifi_report_property_int32`: Reports 32-bit integer values (type=2, length=4)
 - `wifi_report_property_enum`: Reports enumeration values
 - `wifi_report_property_string`: Reports string values
 - `wifi_report_property_value`: Reports values with adaptive size (8-bit, 16-bit, or 32-bit)
 
-### Tuya Data Points (dp) IDs used by the mower
+## Tuya Data Points (dp) IDs used by the mower
 
 This is the list of DPs known by the firmware. The description is filled from external sources such as
 https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may or may not be confirmed.
+
 | DP ID (Hex) | DP ID (Dec) | Data Type              | Size                  | Description                         | Values/Notes                | Confirmed?                                                                                                                         |
-|-------------|-------------|------------------------|-----------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+|-------------|-------------|------------------------|-----------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|-----|
 | 0x06        | 6           | VALUE   | 16-bit value          | Unknown                             | Possibly minor sensor or reserved for future use                                                                                                 |
 | 0x65        | 101         | ENUM    | Enumeration value     | Operation Mode                      | 0: Standby, 1: Charging, 2: Mowing, 3: Paused, 4: Error                                                                                       |
 | 0x66        | 102         | BITMAP  | Variable-sized value  | Schedule/Program Bitmap             | Encoded weekly schedule, e.g., "1111110" for Monday–Saturday                                                                               |
@@ -311,9 +301,3 @@ The communication follows the standard Tuya IoT protocol with:
 4. Command/response mechanism for actions and control
 5. Firmware update capabilities via the WiFi module
 
-## Next Steps for Further Analysis
-1. Determine the mapping between property IDs and robomower functionality
-2. Explore the specific control commands used to operate the robomower
-3. Investigate the security mechanisms used in the connection process
-4. Look for any debug or diagnostic modes in the firmware
-5. Determine if the module uses Tuya's cloud infrastructure or a custom solution
