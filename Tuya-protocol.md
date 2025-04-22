@@ -235,7 +235,7 @@ https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may
 | 0x86        | 134         | STRING  | Variable              | Wi-Fi SSID                          | Connected network name (speculative)                                                                                                                 |
 | 0x87        | 135         | STRING  | Variable              | Wi-Fi Password                      | Network password (rarely exposed, speculative)                                                                                                       |
 | 0x88        | 136         | STRING  | Variable              | Device Name                         | Custom name set in app (speculative)                                                                                                                 |
-| 0x8B        | 139         | RAW     | String value (2B)     | Button Press                        | 0x0001: Start, 0x0002: Stop (speculative)                                                                                                            |
+| 0x8B        | 139         | RAW     | String value (2B)     | Unknown                      | Unknown|
 | 0x8C        | 140         | RAW     | Variable              | Diagnostic Data                     | Manufacturer-specific debug info (speculative)                                                                                                       |
 | 0x8D        | 141         | RAW     | Variable              | Reserved                            | Unused or custom feature (speculative)                                                                                                               |
 
