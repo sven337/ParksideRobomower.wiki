@@ -41,3 +41,4 @@ The message seems to be a uint.
 0x203 | 1 | disable motor control ||
 0xa03 | 8 | ? ||
 0x70e | 6 | notify wifi cloud status | 08017a16
+0x803 | 7 | after config is written to flash | write_robot_config_to_flash
