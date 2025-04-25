@@ -51,6 +51,12 @@ RAM: 8 KB (0x20000000–0x20001FFF)
 ```
 ##  Communication ports
 
+### USB
+
+Un-populated connector (on PMRA) for a UART-driven [CH376 USB module](https://www.mpja.com/download/ch376ds1.pdf). Used for flashing firmware and for factory testing.
+Looks for "/REMSENOR.BIN" (sic, must be for perimeter wire sensor FW upgrade),  "/RMOTOR.BIN" and "/RMOWER.BIN".
+Probably not useful when you have SWD.
+ 
 ### UART
 The board contains a "UART1" port which is what the name implies. On my version (unlike the A1), it is populated with a connector that exposes a more common JST XH connector on the other side. Buy [JST XH connectors](https://www.aliexpress.com/item/1005005811950799.html) to make your life easier.
 
@@ -75,6 +81,7 @@ The pinout is:
 black red yellow green blue
 ? SWCLK SWDIO GND 3.3V
 (? may be nRST but I have not checked)
+
 # Dumping firmware
 
 Get a cheap st-link clone. Hook it up.
@@ -97,10 +104,6 @@ Load these files in Ghidra at the right addresses.
 You will need peripheral addresses to, for that you want to use SVD-Loader and the appropriate Gigadevice SVD file. It is incomplete but better than nothing. [CMSIS pack](https://gd32mcu.com/data/documents/pack/GigaDevice.GD32F30x_DFP.2.2.1.pack)
 The .pack is actually a ZIP file, you want "GD32F30x_XD.svd"
 
-### USB
-
-Un-populated connector (on PMRA) for a UART-driven CH376 USB module. Used for flashing firmware and for factory testing.
-Probably not useful when you have SWD.
 
 # Firmware architecture
 
