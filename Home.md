@@ -49,13 +49,18 @@ RAM: 8 KB (0x20000000–0x20001FFF)
 (gdb) dump binary memory motor_control_flash.bin 0x08000000 0x08010000
 (gdb) dump binary memory motor_control_ram.bin   0x20000000 0x20002000
 ```
+
+## LCD 
+
+128x64 LCD. Must figure out how it's driven exactly.
+
 ##  Communication ports
 
 ### USB
 
 Un-populated connector (on PMRA) for a UART-driven [CH376 USB module](https://www.mpja.com/download/ch376ds1.pdf). Used for flashing firmware and for factory testing.
 Looks for "/REMSENOR.BIN" (sic, must be for perimeter wire sensor FW upgrade),  "/RMOTOR.BIN" and "/RMOWER.BIN".
-Probably not useful when you have SWD.
+Probably not useful when you have SWD. Looks like the CH376 has ability to upgrade the motor and EM sensor firmware - figure out how exactly.
  
 ### UART
 The board contains a "UART1" port which is what the name implies. On my version (unlike the A1), it is populated with a connector that exposes a more common JST XH connector on the other side. Buy [JST XH connectors](https://www.aliexpress.com/item/1005005811950799.html) to make your life easier.
