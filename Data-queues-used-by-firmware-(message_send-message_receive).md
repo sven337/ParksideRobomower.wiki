@@ -43,3 +43,4 @@ The message seems to be a uint.
 0x70e | 6 | notify wifi cloud status | 08017a16
 0x725 | 6 | notify start of USB firmware upgrade | 080223b8
 0x803 | 7 | after config is written to flash | write_robot_config_to_flash
+0x809 | 7 | error message | contains the modal error ID 0-31
