@@ -231,13 +231,13 @@ https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may
 | 0x7C        | 124         | ENUM    | 1 byte                | Mowing Pattern                      | 0: Spiral, 1: Random, 2: Grid (speculative)                                                                                                          |
 | 0x7D        | 125         | ENUM    | 1 byte                | Blade Status                        | 0: OK, 1: Worn, 2: Broken (speculative)                                                                                                              |
 | 0x7E        | 126         | ENUM    | 1 byte                | Rain Delay                          | 0: Off, 1: 1h, 2: 2h, ..., 24: 24h (speculative)                                                                                                     |
-| 0x83        | 131         | BITMAP  | Variable              | Fault Bitmap                        | Bitmask for errors, e.g., 0x01: Motor fault (speculative)                                                                                            |
-| 0x86        | 134         | STRING  | Variable              | Wi-Fi SSID                          | Connected network name (speculative)                                                                                                                 |
-| 0x87        | 135         | STRING  | Variable              | Wi-Fi Password                      | Network password (rarely exposed, speculative)                                                                                                       |
-| 0x88        | 136         | STRING  | Variable              | Device Name                         | Custom name set in app (speculative)                                                                                                                 |
-| 0x8B        | 139         | RAW     | String value (2B)     | Unknown                      | Unknown|
-| 0x8C        | 140         | RAW     | Variable              | Diagnostic Data                     | Manufacturer-specific debug info (speculative)                                                                                                       |
-| 0x8D        | 141         | RAW     | Variable              | Reserved                            | Unused or custom feature (speculative)                                                                                                               |
+| 0x83        | 131         | BITMAP  | Variable              | faultReserved                        | |
+| 0x86        | 134         | STRING  | Variable              | strReserved01                          | |
+| 0x87        | 135         | STRING  | Variable              | strReserved02                      | |
+| 0x88        | 136         | STRING  | Variable              | strReserved03                        | |
+| 0x8B        | 139         | RAW     | String value (2B)     | rawReserved01                      | Unknown|
+| 0x8C        | 140         | RAW     | Variable              | rawReserved02                     | |
+| 0x8D        | 141         | RAW     | Variable              | rawReserved03                            ||
 
 ### Packet Processing
 1. Data is received byte-by-byte via UART and stored in a buffer
