@@ -208,9 +208,9 @@ https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may
 |-------------|-------------|------------------------|-----------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|-----|
 | 0x06        | 6           | VALUE   | 16-bit value          | Unknown                             | battery level?                                                                                                |
 | 0x65        | 101         | ENUM    | Enumeration value     | Operation Mode ("machineStatus")                     | 0: Standby, 1: Charging, 2: Mowing, 3: Paused, 4: Error                                                                                       |
-| 0x66        | 102         | BITMAP  | Variable-sized value  | Schedule/Program Bitmap             | Encoded weekly schedule, e.g., "1111110" for Monday–Saturday                                                                               |
-| 0x67        | 103         | ENUM    | Enumeration value     | Error State (MOWER_LEAN)            | 0: No error, 1: Tilted/obstacle detected                                                                                                       |
-| 0x68        | 104         | BOOLEAN | 8-bit integer value   | Cover Open                          | 0: Closed, 1: Open                                                                                                                            |
+| 0x66        | 102         | BITMAP  | Variable-sized value  | Error flags ("machineError")            | Bitfield                                                                               |
+| 0x67        | 103         | ENUM    | Enumeration value     | Warning value ("machineWarning")            | |
+| 0x68        | 104         | BOOLEAN | 8-bit integer value   | Rain switch                         ||
 | 0x69        | 105         | VALUE   | 32-bit integer value  | machineWorkTime                       |                                                                                                                             |
 | 0x6A        | 106         | VALUE   | 32-bit integer value  | PIN code                           | PIN code encoded as a number, e.g. : 2431                                                                                                                            |
 | 0x6B        | 107         | BOOLEAN | 1 byte                | clearAppointment                     |                                                                                                          |
@@ -221,8 +221,8 @@ https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may
 | 0x70        | 112         | RAW     | String value (90B)    | Unknown    | |
 | 0x71        | 113         | RAW     | String value (25B)    | machinePartition                           |                                                                                                                  |
 | 0x72        | 114         | BOOLEAN | 1 byte                | boolReserved01                          | |
-| 0x73        | 115         | ENUM    | 1 byte                | Zone Selection                      | 0: Zone 1, 1: Zone 2, etc. (speculative)                                                                                                             |
-| 0x74        | 116         | BOOLEAN | 8-bit integer value   | Child Lock                          | 0: Disabled, 1: Enabled (speculative)                                                                                                                |
+| 0x73        | 115         | ENUM    | 1 byte                | machineControlCommand                      |                                                                                                             |
+| 0x74        | 116         | BOOLEAN | 8-bit integer value   | machineCover                          | |
 | 0x75        | 117         | BOOLEAN | 1 byte                | boolReserved02                     | Set to 1 then immediately 0 by the MCU when reporting DP106|
 | 0x76        | 118         | BOOLEAN | 8-bit integer value   | boolReserved03               | |
 | 0x79        | 121         | VALUE   | 32-bit value          | valueReserved01                    | |
