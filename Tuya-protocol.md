@@ -228,9 +228,9 @@ https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may
 | 0x79        | 121         | VALUE   | 32-bit value          | valueReserved01                    | |
 | 0x7A        | 122         | VALUE   | 32-bit value          | valueReserved02                      | |
 | 0x7B        | 123         | VALUE   | 32-bit value          | valueReserved03                            | |
-| 0x7C        | 124         | ENUM    | 1 byte                |                      |                                                                                                          |
-| 0x7D        | 125         | ENUM    | 1 byte                |                        |                                                                                                               |
-| 0x7E        | 126         | ENUM    | 1 byte                |                           |                                                                                                      |
+| 0x7C        | 124         | ENUM    | 1 byte                | enumReserved01                     |                                                                                                          |
+| 0x7D        | 125         | ENUM    | 1 byte                | enumReserved02                       |                                                                                                               |
+| 0x7E        | 126         | ENUM    | 1 byte                | enumReserved03                          |                                                                                                      |
 | 0x83        | 131         | BITMAP  | Variable              | faultReserved                        | |
 | 0x86        | 134         | STRING  | Variable              | strReserved01                          | |
 | 0x87        | 135         | STRING  | Variable              | strReserved02                      | |
