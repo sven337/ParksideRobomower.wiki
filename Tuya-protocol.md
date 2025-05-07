@@ -202,6 +202,7 @@ The product info command sends a JSON string with:
 # Tuya Data Points (dp) IDs used by the mower
 
 Obtained from https://eu.platform.tuya.com/cloud/explorer?interfaceId=1633384843284840468
+All the info comes from the json, with Chinese LLM-translated into English
 
 | ID | Name | Code | Access | Description | Type | Range/Values |
 |----|------|------|--------|-------------|------|--------------|
