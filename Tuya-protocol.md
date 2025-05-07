@@ -200,44 +200,44 @@ The product info command sends a JSON string with:
 - `wifi_report_property_value`: Reports values with adaptive size (8-bit, 16-bit, or 32-bit)
 
 ## Tuya Data Points (dp) IDs used by the mower
+# Parkside Robotic Lawnmower Tuya Datapoints
 
-This is the list of DPs known by the firmware. The description is filled from external sources such as
-https://community.home-assistant.io/t/local-tuya-setup-for-mower/533487, and may or may not be confirmed.
+Obtained from https://eu.platform.tuya.com/cloud/explorer?interfaceId=1633384843284840468
 
-| DP ID (Hex) | DP ID (Dec) | Data Type              | Size                  | Description                         | Values/Notes                | Confirmed?                                                                                                                         |
-|-------------|-------------|------------------------|-----------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|-----|
-| 0x06        | 6           | VALUE   | 16-bit value          | Unknown                             | battery level?                                                                                                |
-| 0x65        | 101         | ENUM    | Enumeration value     | Operation Mode ("machineStatus")                     | 0: Standby, 1: Charging, 2: Mowing, 3: Paused, 4: Error                                                                                       |
-| 0x66        | 102         | BITMAP  | Variable-sized value  | Error flags ("machineError")            | Bitfield                                                                               |
-| 0x67        | 103         | ENUM    | Enumeration value     | Warning value ("machineWarning")            | |
-| 0x68        | 104         | BOOLEAN | 8-bit integer value   | Rain switch                         ||
-| 0x69        | 105         | VALUE   | 32-bit integer value  | machineWorkTime                       |                                                                                                                             |
-| 0x6A        | 106         | VALUE   | 32-bit integer value  | PIN code                           | PIN code encoded as a number, e.g. : 2431                                                                                                                            |
-| 0x6B        | 107         | BOOLEAN | 1 byte                | clearAppointment                     |                                                                                                          |
-| 0x6C        | 108         | BOOLEAN | 1 byte                | queryAppointment                    |                                                                                                            |
-| 0x6D        | 109         | BOOLEAN | 1 byte                | queryPartition                  |                                                                                                                 |
-| 0x6E        | 110         | RAW     | String value (70B)    | Unknown (possibly schedule)                    | |
-| 0x6F        | 111         | RAW     | String value (50B)    | Schedule Data                       | Custom schedule format, e.g., start/end times (speculative)                                                                                          |
-| 0x70        | 112         | RAW     | String value (90B)    | Unknown    | |
-| 0x71        | 113         | RAW     | String value (25B)    | machinePartition                           |                                                                                                                  |
-| 0x72        | 114         | BOOLEAN | 1 byte                | boolReserved01                          | |
-| 0x73        | 115         | ENUM    | 1 byte                | machineControlCommand                      |                                                                                                             |
-| 0x74        | 116         | BOOLEAN | 8-bit integer value   | machineCover                          | |
-| 0x75        | 117         | BOOLEAN | 1 byte                | boolReserved02                     | Set to 1 then immediately 0 by the MCU when reporting DP106|
-| 0x76        | 118         | BOOLEAN | 8-bit integer value   | boolReserved03               | |
-| 0x79        | 121         | VALUE   | 32-bit value          | valueReserved01                    | |
-| 0x7A        | 122         | VALUE   | 32-bit value          | valueReserved02                      | |
-| 0x7B        | 123         | VALUE   | 32-bit value          | valueReserved03                            | |
-| 0x7C        | 124         | ENUM    | 1 byte                | enumReserved01                     |                                                                                                          |
-| 0x7D        | 125         | ENUM    | 1 byte                | enumReserved02                       |                                                                                                               |
-| 0x7E        | 126         | ENUM    | 1 byte                | enumReserved03                          |                                                                                                      |
-| 0x83        | 131         | BITMAP  | Variable              | faultReserved                        | |
-| 0x86        | 134         | STRING  | Variable              | strReserved01                          | |
-| 0x87        | 135         | STRING  | Variable              | strReserved02                      | |
-| 0x88        | 136         | STRING  | Variable              | strReserved03                        | |
-| 0x8B        | 139         | RAW     | String value (2B)     | rawReserved01                      | Unknown|
-| 0x8C        | 140         | RAW     | Variable              | rawReserved02                     | |
-| 0x8D        | 141         | RAW     | Variable              | rawReserved03                            ||
+| ID | Name | Code | Access | Description | Type | Range/Values |
+|----|------|------|--------|-------------|------|--------------|
+| 6 | Remaining Battery | battery_percentage | rw | Battery level only needs to be reported, not sent down | value | 0-100% |
+| 101 | Machine Status | MachineStatus | ro | Standby, charging, mowing, paused, returning to station, updating, fixed point mowing, error, self-test, charging with task, emergency stop (please release emergency stop on machine), locked. Note: Only in standby and charging states can the APP modify appointment, partition, and setting parameters. Other states do not allow parameter modification. | enum | STANDBY, CHARGING, MOWING, PAUSED, PARK, UPDATA, FIXED_MOWING, ERROR, SELF_TEST, CHARGING_WITH_TASK_SUSPEND, EMERGENCY, LOCKED |
+| 102 | Machine Error | MachineError | ro | Tilt less than 24, tilt greater than 35, no boundary signal, left motor stall, right motor stall, battery voltage high, battery temperature abnormal, discharge error, charging overheating, battery damage, battery voltage low, discharge overcurrent, discharge overheating, charging voltage low, battery abnormal needs restart, IMU failure, boundary sensor failure, rain sensor failure, Hall sensor failure, machine tilting, machine outside boundary, machine lifted, machine trapped, mowing motor fault, machine overturn, motor overcurrent, motor Hall error, motor board communication abnormal, boundary detection communication abnormal, motor error | bitmap | FAULT_LEAN, FAULT_TOO_STEEP, NO_SIGNAL, L_MOTOR_ERROR, R_MOTOR_ERROR, BATTERY_VOL_HIG, B_TEMP_ERROR, DISCHAR_ERROR, CHARGE_OVERTEMP, BATTERY_DAMAGE, BATTERY_LOWDIS, CHARGE_CURDIS, CHARGE_TEMP, UNEXCEPECT_LOW, B_ERROR_RESET, IMU_INVALID, EMS_INVALID, RAIN_INVALID, HALL_INVALID, STEEP_OVER_3S, OUTSIDE_AREA, LIFTED, TRAPPED, B_MOTOR_ERROR, OVERTURN, MOTOR_OVERCUR, MOTOR_HALL, MOTOR_DISCON, EMS_DISCONNECT, MOTOR_ERROR |
+| 103 | Machine Warning | MachineWarning | ro | Machine tilting, please check working area; Machine tilt angle too large, please check; Returning to station to avoid rain; Battery low, will start charging soon; No signal, please check boundary wire; Please close cover, waiting for machine to work; Machine at station, please move machine out; Machine not at station, please move to station; Please move machine inside boundary and try again; Fixed point mowing work finished; Charging unstable, please check charging contacts; Charging interrupted, please check station power; Work interrupted, please restart work; Current work stopped, please check surrounding environment; Please open physical switch and try again; Please press start button; Appointment time greater than 30 minutes; Appointment time invalid; Charging current low; Avoiding rain; Update failed; Continue work prompt; Machine emergency stop; Screen locked; Discharge abnormal; Battery temperature abnormal | enum | MOWER_LEAN, MOWER_STEEP, RAIN_PARK, BATTERY_NOT_ENOUGH, NO_LOOP_SIGNAL, CLOSE_TOPCOVER, MOWER_IN_STATION, MOWER_OUT_STATION, PLACE_INSIDE_STATION, FIXED_END, CHARGING_DISCONNECT, CHARGING_PAUSE, WORK_INTERRUPT, FIXED_MOWING_INTERUPT, TURN_ON_BUTTON, PRESS_START_KEY, TIMESET_30MIN, TIMESET_UNLEGAL, CHARGR_CURRENT_LOW, RAIN_OUT_STATION, UPDATA_FAIL, CONTINUE_TOOLTIP, MOWER_EMERGENCY, MOWER_UI_LOCKED, DISCHARGE_ERROR, CHARGE_TEMP_ERROR |
+| 104 | Rain Mode Switch | MachineRainMode | rw | 0 is off, 1 is on | bool | true/false |
+| 105 | Working Time | MachineWorktime | rw | | value | 1-99 hours |
+| 106 | Machine Password | MachinePassword | ro | | value | 1111-4444 |
+| 107 | Clear Appointments | ClearAppointment | wr | | bool | true/false |
+| 108 | Query Appointment | QueryAppointment | wr | | bool | true/false |
+| 109 | Query Partition | QueryPartition | wr | | bool | true/false |
+| 110 | Machine Appointment | MachineAppointment | rw | Data format: Day of week(0-6)(u8) + Start hour(00-23)(u8) + Start minute(00-59)(u8) + End hour(00-23)(u8) + End minute(00-59)(u8). 7 groups of data, each in format above, total 35 bytes. Appointments start from Sunday: Sunday, Monday...Saturday | raw | max 128 bytes |
+| 111 | Error Log | MachineErrorLog | ro | Machine error log, 10 entries, each 5 bytes, total 50 bytes. Start time: 1970.1.1 00:00:00. Data format: Error time(uint32_t)(seconds) + Error number(uint8_t)(see error list) | raw | max 128 bytes |
+| 112 | Work Log | MachineWorkLog | ro | Machine work log, 10 entries, each 9 bytes, total 90 bytes (read-only). Start time: 1970.1.1 00:00:00. Work start time(uint32_t)(seconds) + Work duration(uint32_t)(seconds) + Work status(uint8_t 0x01 auto mowing, 0x02 fixed point mowing) | raw | max 128 bytes |
+| 113 | Machine Partition | MachinePartition | rw | Partition parameters: each entry 5 bytes, total 25 bytes (sum of 5 partition area percentages ≤ 100). Partition entrance length(0-500m)(uint32) + Partition area percentage(0-100)(uint8). Note: Customer set partition entrance length must be > 0, sum of five partition area percentages ≤ 100% | raw | max 128 bytes |
+| 114 | Reserved Boolean 1 | boolreserved01 | rw | | bool | true/false |
+| 115 | Machine Control Command | MachineControlCmd | wr | 1. Pause work, 2. Cancel work, 3. Continue work, 4. Start mowing, 5. Start fixed point mowing, 6. Start return to station. Control details: 1. In standby: can send mowing, return, fixed mowing commands; 2. In charging: can only send mowing command, not return or fixed mowing; 3. In mowing: can send pause; 4. In pause: can send cancel work and continue work; 5. In return, fixed mowing: cannot pause, can only send cancel work; 6. In other states: cannot send any control commands | enum | PauseWork, CancelWork, ContinueWork, StartMowing, StartFixedMowing, StartReturnStation |
+| 116 | Machine Cover | MachineCover | ro | Machine protective cover function, 0 is closed, 1 is open | bool | true/false |
+| 117 | Reserved Boolean 2 | boolreserved02 | rw | For modifying PIN code function, reporting status, used with 106 | bool | true/false |
+| 118 | Reserved Boolean 3 | boolreserved03 | rw | Hedgehog protection function, 0 is off, 1 is on | bool | true/false |
+| 121 | Reserved Value 1 | valuereserved01 | rw | Feature name: Backward Blade Stop. Data transmission type: can send and report. Data type: value. Feature property: value range 0-1. Note: 0 is off, 1 is on | value | 0-9999 |
+| 122 | Reserved Value 2 | valuereserved02 | rw | | value | 0-9999 |
+| 123 | Reserved Value 3 | valuereserved03 | rw | | value | 0-9999 |
+| 124 | Reserved Enum 1 | enumreserved01 | rw | | enum | 1, 2, 3, 4, 5 |
+| 125 | Reserved Enum 2 | enumreserved02 | rw | | enum | 1 |
+| 126 | Reserved Enum 3 | enumreserved03 | rw | | enum | 1 |
+| 131 | Reserved Fault 1 | faultreserved01 | ro | | bitmap | 1 |
+| 134 | Reserved String 1 | strreserved01 | rw | | string | max 255 chars |
+| 135 | Reserved String 2 | strreserved02 | rw | | string | max 255 chars |
+| 136 | Reserved String 3 | strreserved03 | rw | | string | max 255 chars |
+| 139 | Reserved Raw 1 | rawreserved01 | rw | The first byte represents rain compensation switch, the second byte represents rain compensation duration | raw | max 128 bytes |
+| 140 | Reserved Raw 2 | rawreserved02 | rw | | raw | max 128 bytes |
+| 141 | Reserved Raw 3 | rawreserved03 | rw | | raw | max 128 bytes | 
 
 ### Packet Processing
 1. Data is received byte-by-byte via UART and stored in a buffer
