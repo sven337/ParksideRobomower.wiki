@@ -41,6 +41,7 @@ The message seems to be a uint.
 0x202 | 1 | motor request status? (command 5)||
 0x203 | 1 | disable motor control ||
 0xa03 | 8 | ? ||
+0xa04 | 8 | mower was locked after too many wrong PINs ||
 0x704 | 6 | notify key press index | 
 0x705 | 6 | change work time or rain mode | 1st byte: command (10=hedgehog, 9=rain mode, 6=appointment/schedule, 2=work time), 2nd byte: depends on command
 0x70e | 6 | notify wifi cloud status | 08017a16
